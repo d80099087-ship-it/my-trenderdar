@@ -189,10 +189,18 @@ def send_to_feishu(
         # www.feishu.cn 使用纯文本格式，其他域名（open.feishu.cn/open.larksuite.com）使用卡片 2.0
         if "www.feishu.cn" in webhook_url:
             payload = {
-                "msg_type": "text",
-                "content": {
-                    "text": batch_content,
-                },
+                "msg_type": "interactive",
+                "card": {
+                    "schema": "2.0",
+                    "body": {
+                        "elements": [
+                           {
+                               "tag": "markdown",
+                               "content": batch_content
+                           }
+                        ]   
+                    }    
+                }
             }
         else:
             payload = {
